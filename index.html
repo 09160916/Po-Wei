@@ -16,7 +16,8 @@
 :root{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px)}
 html{-webkit-text-size-adjust:100%}
 body{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
-header{padding-top:calc(20px + var(--sat))!important;padding-left:calc(16px + var(--sal))!important;padding-right:calc(16px + var(--sar))!important}
+header{padding-top:calc(12px + var(--sat))!important;padding-left:calc(66px + var(--sal))!important;padding-right:calc(66px + var(--sar))!important}
+@media(min-width:768px){header{padding-top:calc(14px + var(--sat))!important;padding-left:calc(78px + var(--sal))!important;padding-right:calc(78px + var(--sar))!important}}
 main{padding-bottom:calc(36px + var(--sab))!important;padding-left:calc(12px + var(--sal));padding-right:calc(12px + var(--sar))}
 .sheet{padding-bottom:calc(18px + var(--sab))!important}
 #iosInstallHint{position:fixed;left:12px;right:12px;bottom:calc(12px + var(--sab));z-index:200;background:#33424a;color:#fff;border-radius:14px;padding:13px 14px;box-shadow:0 8px 28px #0005;font-size:14px;line-height:1.55}
@@ -320,6 +321,15 @@ header{padding-left:64px}
 #moduleMenu button.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--on-accent)}
 .qtyRow{display:flex;gap:8px}.qtyRow input{flex:1;min-width:0}.qtyToggle{flex:0 0 auto;border:1px solid var(--border);background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--on-accent);border-radius:10px;padding:0 14px;font-weight:700;font-size:calc(14px*var(--fs,1));cursor:pointer;white-space:nowrap}
 .seg{display:flex;background:var(--accent-soft,#eee);border:1px solid var(--border);border-radius:999px;padding:3px;gap:2px;flex:0 0 auto}.seg button{border:0;background:transparent;color:var(--text2);border-radius:999px;padding:5px 14px;font-size:calc(13px*var(--fs,1));font-weight:600;cursor:pointer}.seg button.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--on-accent);font-weight:700}
+.stTrendTitle{margin:0 0 8px;font-size:calc(16px*var(--fs,1));white-space:nowrap}
+.stTrendTools{display:flex;align-items:center;gap:8px;flex-wrap:nowrap}
+.stTrendTools #stChartLatest{flex:0 0 auto;white-space:nowrap}
+.stTrendTools .seg{flex:1 1 auto;min-width:0}
+.stTrendTools .seg button{flex:1 1 0;min-width:0;padding:5px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:calc(12.5px*var(--fs,1))}
+.legend.stLegend{grid-template-columns:repeat(2,1fr);gap:6px;font-size:calc(12px*var(--fs,1))}
+.legend.stLegend .litem{min-width:0;height:28px;padding:3px 6px}
+.legend.stLegend .litem span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+@media (min-width:768px){.legend.stLegend{grid-template-columns:repeat(2,minmax(0,260px))}}
 .modnav{display:flex;position:sticky;top:0;background:var(--card);box-shadow:0 1px 6px #0002;z-index:5;padding:6px 8px;gap:4px;margin:-14px -12px 14px}
 .modnav button{flex:1;border:0;background:var(--card);padding:9px 1px;font-size:calc(14px*var(--fs,1));color:var(--text2);border-radius:999px;font-weight:600;min-width:0}
 .modnav button.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--on-accent);font-weight:700;box-shadow:0 3px 10px rgba(16,42,36,.22)}
@@ -488,10 +498,34 @@ header{padding-left:64px}
  .accList,.accountList{grid-template-columns:1fr 1fr}
  .sumcards{grid-template-columns:repeat(5,1fr)}
 }
+/* v2.18.30 標題列優化：按鍵等大、副標一行、高度收緊 */
+header{padding:12px 66px 12px 66px;min-height:72px;display:flex;flex-direction:column;justify-content:center}
+header h1{font-size:calc(22px*var(--fs,1));line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header p{margin-top:2px;font-size:calc(12px*var(--fs,1));line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#moduleBtn,#gearBtn{top:50%;width:48px;height:48px;transform:translateY(-50%)}
+#moduleBtn{left:10px;border-radius:14px;gap:4px}
+#moduleBtn span{width:8px;height:8px}
+#gearBtn{right:10px;font-size:calc(23px*var(--fs,1));display:flex;align-items:center;justify-content:center;padding:0}
+#moduleBtn:active{transform:translateY(-50%) scale(.95)}
+#gearBtn:active{transform:translateY(-50%) rotate(40deg) scale(.94)}
+#moduleMenu{top:calc(100% - 6px);left:10px}
+@media(min-width:768px){header{padding:14px 78px;min-height:80px}header h1{font-size:calc(26px*var(--fs,1))}header p{font-size:calc(13px*var(--fs,1))}#moduleBtn,#gearBtn{width:52px;height:52px}#moduleBtn{left:14px}#gearBtn{right:14px}#moduleMenu{left:14px}}
+
+/* v2.18.35 股票交易記錄中層去掉（張＋股）括號，股數與每股成本完整顯示；v2.18.32 三層：上股號股名、中交易資訊、下金額編輯刪除靠右 */
+.tradeCard{padding:10px 12px}
+.tradeName{font-weight:800;font-size:calc(16px*var(--fs,1));line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tradeMeta{display:flex;align-items:center;gap:7px;margin-top:5px;min-width:0;white-space:nowrap;overflow:hidden}
+.tradeMeta .badge{flex:0 0 auto}
+.tradeMeta .muted{font-size:calc(12.5px*var(--fs,1));line-height:1.35;white-space:nowrap}
+.tradeMeta .muted:last-child{flex:0 0 auto}
+.tradeBottom{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:7px}
+.tradeBottom .amt{flex:0 0 auto}
+.tradeBottom .actions{flex:0 0 auto}
+@media(min-width:768px){.tradeCard{padding:12px 14px}.tradeMeta{gap:10px}.tradeMeta .muted{font-size:calc(14px*var(--fs,1))}}
 </style>
 </head>
 <body>
-<header><button id="moduleBtn" title="切換模組" aria-label="切換模組"><span></span><span></span><span></span></button><div id="moduleMenu" class="hidden"><button data-module="book">記帳</button><button data-module="stock">股票市值</button><button data-module="income">收入記錄</button></div><h1 id="appTitle">收入記錄</h1><p id="appSub">財庫管家 v2.18.29 · 主業／副業 · 資料保存在這支手機</p><button id="gearBtn" title="設定" aria-label="設定">⚙️</button></header>
+<header><button id="moduleBtn" title="切換模組" aria-label="切換模組"><span></span><span></span><span></span></button><div id="moduleMenu" class="hidden"><button data-module="book">記帳</button><button data-module="stock">股票市值</button><button data-module="income">收入記錄</button></div><h1 id="appTitle">收入記錄</h1><p id="appSub">財庫管家 v2.18.38 · 主業／副業 · 資料保存在這支手機</p><button id="gearBtn" title="設定" aria-label="設定">⚙️</button></header>
 <nav id="incomeNav">
 <button data-tab="input" class="active">輸入</button><button data-tab="cat">類別分類</button><button data-tab="data">年分類</button><button data-tab="compare">比較</button><button data-tab="records">記錄</button>
 </nav>
@@ -732,9 +766,9 @@ header{padding-left:64px}
    </div>
    <p class="muted" id="stHoldInfo"></p>
   </div>
+  <div class="card wide stTrendCard"><h2 class="stTrendTitle">市值走勢（折線圖）</h2><div class="stTrendTools"><button type="button" class="small hidden" id="stChartLatest">回到最新</button><div class="seg" id="stPeriodSeg"><button type="button" data-period="day">日</button><button type="button" data-period="week">週</button><button type="button" data-period="month">月</button><button type="button" data-period="auto">自動</button></div></div><div class="legend stLegend" id="stValueLegend"></div><canvas id="stValueChart"></canvas><p class="muted">依交易日累積持股，日／週／月分別顯示每日、每週最後值、每月最後值；自動依資料跨度選粒度（90 天內日、2 年內週、更長月，按鈕標示目前粒度），拖到邊界再往外拖可切換粗細粒度：市值線以當日持股×當日收盤價計算（非交易日用前一交易日收盤，今日用即時價），歷史收盤價自動抓取並快取；抓不到時以現價估算，圖例會標示「部分現價估算」。成本線為當時持股成本。單指左右滑動查看前後期間，雙指捏合放大／縮小（最少看 7 點、最多看全部），長按數據點顯示資訊，雙擊或按「回到最新」重置縮放回最近一段。</p></div>
   <div id="stHoldings"></div>
   <div class="stockCols">
-  <div class="card"><div class="cardhead charthead"><h2>市值走勢（折線圖）</h2><button type="button" class="small hidden" id="stChartLatest" style="flex:0 0 auto">回到最新</button><div class="seg" id="stPeriodSeg"><button type="button" data-period="day">日</button><button type="button" data-period="week">週</button><button type="button" data-period="month">月</button><button type="button" data-period="auto">自動</button></div></div><div class="legend" id="stValueLegend"></div><canvas id="stValueChart"></canvas><p class="muted">依交易日累積持股，日／週／月分別顯示每日、每週最後值、每月最後值；自動依資料跨度選粒度（90 天內日、2 年內週、更長月，按鈕標示目前粒度），拖到邊界再往外拖可切換粗細粒度：市值線以目前已知現價估算當時持股（無歷史價格資料），成本線為當時持股成本。左右滑動可查看前後期間，長按數據點顯示資訊，雙擊或按「回到最新」回最近一段。</p></div>
   <div class="card"><h2>持倉占比</h2><div id="stAlloc"></div></div>
   </div>
  </div>
@@ -995,8 +1029,17 @@ function isYearLocked(y){return Array.isArray(settings.lockedYears)&&settings.lo
 function guardLockedYear(y){if(isYearLocked(y)){alert(y+" 年已上鎖，數據不得變更。請先到年分類全年總表解鎖。");return true;}return false;}
 function save(){if(entries.length&&settings.entriesClearedAt){settings.entriesClearedAt=null;saveSettings();}localStorage.setItem("income_v2_categories",JSON.stringify(cats));localStorage.setItem("income_v2_entries",JSON.stringify(entries));if(settings.cloudSync&&!applyingRemote){settings.syncDirty=true;saveSettings();}if(!applyingRemote)scheduleAutoBackup();}
 /* ===== 設定／備份／更新 ===== */
-const CURRENT_VERSION="2.18.29";
+const CURRENT_VERSION="2.18.38";
 const CHANGELOG={
+ "2.18.38":["市值走勢卡片版面修正：名稱第一行、回到最新與日／週／月／自動功能第二行、圖例（市值（歷史收盤）／持股成本）各一行不換行；走勢圖移到持倉市值摘要下方、持股明細之前"],
+ "2.18.37":["市值走勢圖支援雙指放大縮小：雙指張開放大看細、合攏縮小看全（最少 7 點、最多全部，以兩指中心為錨點），單指左右滑動平移、長按看資訊照舊，日／週／月／自動粒度皆可縮放；雙擊或按「回到最新」重置縮放回最近一段，價格更新與歷史價抓取重繪不會重置縮放位置"],
+ "2.18.36":["修復歷史收盤價抓取：上櫃股改用櫃買 POST 查詢（原 GET 查不到上櫃歷史價）；查無資料的月份（上市前／興櫃／股號錯誤）標記後跳過，不再卡住整批抓取；逐月抓取加間隔避免被證交所擋下，抓到一個月就逐步更新走勢圖"],
+ "2.18.35":["修復市值走勢圖過去全水平：改抓每檔持股歷史日收盤價（證交所／櫃買公開資料，自動快取），每點＝當日持股×當日收盤，非交易日用前一交易日收盤、今日用即時價；歷史價抓不到時才以現價估算並在圖例標示「部分現價估算」"],
+ "2.18.34":["修復類別分類內容消失（同名函數覆蓋）"],
+ "2.18.33":["股票交易記錄中層去掉（0 張＋股數）括號部分，只留總股數與每股成本，中層資訊完整顯示不截斷"],
+ "2.18.32":["股票交易記錄卡片改三層佈局：最上層股號與股名一列，中層買進／賣出、日期、股數與每股成本一列，下層金額與編輯／刪除一列靠右，緊湊不擠壓"],
+ "2.18.31":["優化股票交易記錄卡片佈局：股號股名在左上，買進／賣出、日期、股數與每股成本在右上，金額與編輯／刪除在下方靠右，卡片更緊湊、長股名不擠壓"],
+ "2.18.30":["應用程式圖標更換為新版帳本圖標（Android 與 iOS 網頁版同步更新）","優化標題列佈局：三點切換與設定按鍵等大好按、副標一行顯示不換行、標題列高度收緊，手機與平板皆適配"],
  "2.18.29":["第一次安裝 App 時，收入記錄類別管理（主業／副業）改為空白、不再預設類別，讓使用者自己新增；輸入、類別分類、年分類與比較在尚無類別時顯示引導新增提示","既有使用者的類別與記錄完全保留；空白新裝置同步不會洗掉另一台的類別（空白不覆蓋保護維持）"],
  "2.18.28":["App 改名為「財庫管家」：桌面名稱、標題副標、設定與分享／匯出檔名前綴、APK 檔名改為 財庫管家-v2.18.28.apk","資料、雲端同步與自動更新資料夾不變，覆蓋安裝保留全部記錄；更新偵測同時相容新舊 APK 檔名"],
  "2.18.27":["股票市值走勢新增「自動」粒度（日／週／月／自動）：依資料跨度自動選日（90 天內）／週（2 年內）／月（更長），按鈕標示目前粒度；左右拖曳平移時依可見跨度自動切換，拖到最早／最新邊界再往外拖可切到更粗／更細粒度，位置以畫面中央日期保留","跨版本更新時，更新彈窗會列出上次開啟版本之後、到目前版為止每個跨過版本的更新資訊（新到舊、可捲動），不再只顯示最新一版","主動稽核修正外幣/分期同步問題：另一台還在舊版（v2.18.22 以前）時，在它上面改外幣記錄金額或在外幣帳戶新增記錄，同步回來統計與餘額會算錯，現在會依帳戶幣別重算/推斷並沿用原匯率快照；本機空白下載舊版雲端時帳戶幣別會由記錄推回，刻意改回 TWD 不會被復活","編輯外幣記錄只改備註或金額時沿用原匯率快照，歷史統計不再被目前匯率重算漂移；手動/即時匯率隨備份與雲端同步到另一台（只接受較新的）","外幣信用卡分期保留小數到分（例如 USD 10.50 分 2 期不再變 5+6=11），分期群組與刪除確認顯示原幣；分期類別在儲存前被刪除時自動回退現有類別，不會存入已刪類別又復活；刪除類別/網站與匯入預覽的合計改以 TWD 換算顯示"],
@@ -1898,24 +1941,53 @@ function setupCanvas(cv){
  cv.width=w*dpr;cv.height=h*dpr;let ctx=cv.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);return {ctx:ctx,w:w,h:h};
 }
 let chartHits={},chartGeom={};
-/* 市值走勢平移視窗：預設最近一段，左右拖曳查看前後；follow=貼在最新端（價格更新跟隨），
-   非 follow 時價格自動更新重繪不重置位置。日/週/月切換（period 改變）重置回最新。 */
-let stockPan={period:null,start:null,follow:true};
+/* 市值走勢視窗：預設最近一段（日90/週52/月36點），單指左右拖曳平移、雙指捏合縮放可見點數
+   （最少7點、最多全部，size=null 為預設大小、zoomed=已縮放）；follow=貼在最新端（價格更新跟隨），
+   非 follow 或已縮放時，價格/歷史價逐步抓取重繪都不重置位置與縮放。
+   日/週/月/自動粒度切換、雙擊、「回到最新」重置回預設最近一段。 */
+let stockPan={period:null,start:null,follow:true,size:null,zoomed:false};
 const STOCK_PAN_SIZE={day:90,week:52,month:36};
+const STOCK_ZOOM_MIN=7;
+function stockPanDefaultSize(period){return STOCK_PAN_SIZE[period]||90;}
+function stockPanClampSize(size,total){
+ if(!(total>0))return 0;
+ return Math.max(Math.min(STOCK_ZOOM_MIN,total),Math.min(total,Math.round(size)));
+}
 function stockPanWindow(period,total){
- let size=STOCK_PAN_SIZE[period]||90,maxStart=Math.max(0,total-size);
- if(stockPan.period!==period||stockPan.start==null){stockPan.period=period;stockPan.follow=true;stockPan.start=maxStart;}
+ let def=stockPanDefaultSize(period);
+ if(stockPan.period!==period||stockPan.start==null){
+   stockPan.period=period;stockPan.follow=true;stockPan.size=null;stockPan.zoomed=false;
+   stockPan.start=Math.max(0,total-def);
+ }
+ let size=stockPanClampSize(stockPan.size==null?def:stockPan.size,total)||def;
+ stockPan.size=size;
+ let maxStart=Math.max(0,total-size);
  if(stockPan.follow)stockPan.start=maxStart;
  stockPan.start=Math.max(0,Math.min(maxStart,stockPan.start));
  if(stockPan.start>=maxStart)stockPan.follow=true;
  return{start:stockPan.start,end:Math.min(total,stockPan.start+size),size:size,maxStart:maxStart};
 }
 function stockPanTo(start,total){
- let size=STOCK_PAN_SIZE[stockPan.period]||90,maxStart=Math.max(0,total-size);
+ let size=stockPanClampSize(stockPan.size==null?stockPanDefaultSize(stockPan.period):stockPan.size,total);
+ let maxStart=Math.max(0,total-size);
  stockPan.start=Math.max(0,Math.min(maxStart,Math.round(start)));
  stockPan.follow=stockPan.start>=maxStart;
  return stockPan.start;
 }
+/* 雙指縮放：newSize=新可見點數，anchorIdx=錨點在全序列的索引（小數），frac=錨點在畫面寬度比例；
+   錨點盡量停在原畫面位置，邊界夾住。回傳是否改變。 */
+function stockZoomApply(newSize,anchorIdx,frac,total){
+ if(!(total>0))return false;
+ let size=stockPanClampSize(newSize,total);
+ let maxStart=Math.max(0,total-size);
+ let start=Math.max(0,Math.min(maxStart,Math.round(anchorIdx-frac*(size-1))));
+ let changed=size!==stockPan.size||start!==stockPan.start;
+ stockPan.size=size;stockPan.start=start;
+ stockPan.zoomed=size!==Math.min(stockPanDefaultSize(stockPan.period),total);
+ stockPan.follow=start>=maxStart;
+ return changed;
+}
+function stockPanReset(){stockPan.size=null;stockPan.zoomed=false;stockPan.follow=true;stockPan.start=null;}
 /* 市值走勢「自動」粒度：依跨度選日(<=90天)/週(<=2年)/月(更長)。
    平移時以可見跨度判定（滿視窗時日90點≈89天、週52點≈357天、月36點≈3年，各自穩定不跳）；
    拖到邊界再往外拖（overscroll）切粗/細一級，保留畫面中央日期。 */
@@ -1948,7 +2020,7 @@ function stockAutoSwitch(dir){
    let idx=ser.dates.findIndex(d=>d>=center);if(idx<0)idx=ser.dates.length-1;
    start=Math.max(0,Math.min(maxStart,idx-Math.floor(size/2)));
  }
- stockPan.period=stockAutoEff;stockPan.start=start;stockPan.follow=start>=maxStart;
+ stockPan.period=stockAutoEff;stockPan.start=start;stockPan.follow=start>=maxStart;stockPan.size=null;stockPan.zoomed=false;
  hideChartTip();renderStockHoldings();
  return total;
 }
@@ -2041,7 +2113,7 @@ function initGridUnitSelects(){
      saveSettings();
      document.querySelectorAll(`select.gridUnit[data-kind="${kind}"]`).forEach(x=>x.value=sel.value);
      if(!$("tab-data").classList.contains("hidden"))renderCharts();
-     if(!$("tab-cat").classList.contains("hidden"))renderCatPage();
+     if(!$("tab-cat").classList.contains("hidden"))renderIncomeCatPage();
      if(!$("tab-compare").classList.contains("hidden"))renderCompare();
    };
  });
@@ -2109,7 +2181,7 @@ function renderCompare(){
  drawChartSet({monthly:"cmpMonthlyLine",cum:"cmpCumLine",quarter:"cmpQuarterBar",mom:"cmpMoM",yoy:"cmpYoYM",qoq:"cmpQoQ",yoyq:"cmpYoYQ",lineLegend:"cmpLineLegend",cumLegend:"cmpCumLegend",qBarLegend:"cmpQBarLegend",momLegend:"cmpMomLegend",yoyLegend:"cmpYoyLegend",qoqLegend:"cmpQoQLegend",yoyqLegend:"cmpYoYQLegend"},items);
 }
 /* ===== 類別分類頁 ===== */
-function catPageState(){
+function incomeCatPageState(){
  let opts=topicOptions();
  let topic=settings.catTopic&&opts.includes(settings.catTopic)?settings.catTopic:"總收入";
  let avail=yearsList();
@@ -2118,8 +2190,8 @@ function catPageState(){
  years=[...new Set(years)].sort((a,b)=>a-b);
  return {topic:topic,years:years,avail:avail};
 }
-function renderCatPage(){
- let st=catPageState();
+function renderIncomeCatPage(){
+ let st=incomeCatPageState();
  if(settings.catTopic===st.topic)saveSettings(); /* catYears 暫缺年份不洗掉 */
  let main=cats.filter(c=>c.group==="main"),side=cats.filter(c=>c.group==="side");
  $("catTopicSel").innerHTML=`<optgroup label="彙總">${["主業","副業","總收入"].map(o=>`<option value="${esc(o)}">${esc(o)}</option>`).join("")}</optgroup><optgroup label="主業分類">${main.map(c=>`<option value="${esc(c.name)}">${esc(c.name)}</option>`).join("")}</optgroup><optgroup label="副業分類">${side.map(c=>`<option value="${esc(c.name)}">${esc(c.name)}</option>`).join("")}</optgroup>`;
@@ -2127,10 +2199,10 @@ function renderCatPage(){
  $("catTitle").textContent=st.topic;
  $("catYearChips").innerHTML=[...st.avail].sort((a,b)=>a-b).map(y=>`<button data-year="${y}" class="${st.years.includes(y)?"active":""}">${y} 年</button>`).join("");
  $("catYearChips").querySelectorAll("button").forEach(b=>b.onclick=()=>{
-   let y=+b.dataset.year,ys=catPageState().years;
+   let y=+b.dataset.year,ys=incomeCatPageState().years;
    if(ys.includes(y)){if(ys.length>1)ys=ys.filter(x=>x!==y);}
    else ys.push(y);
-   settings.catYears=ys;saveSettings();renderCatPage();
+   settings.catYears=ys;saveSettings();renderIncomeCatPage();
  });
  $("catSummary").innerHTML=`<div class="sumcards">`+[...st.years].sort((a,b)=>a-b).map(y=>{
    let t=yearTotals(st.topic,y);
@@ -2145,7 +2217,7 @@ function renderCatPage(){
  $("catQuarterTable").innerHTML=tableHtml(tbl.quarter);
  $("catYearTable").innerHTML=tableHtml(tbl.stat);
 }
-$("catTopicSel").onchange=e=>{settings.catTopic=e.target.value;saveSettings();renderCatPage();};
+$("catTopicSel").onchange=e=>{settings.catTopic=e.target.value;saveSettings();renderIncomeCatPage();};
 
 
 /* ===== 全年總表與 Excel 匯出 ===== */
@@ -2388,8 +2460,8 @@ function shareSpec(page){
    return {title:year+" 年分類",ids:SHARE_IDS.data,tables:shareTables(mcols,cols)};
  }
  if(page==="cat"){
-   renderCatPage();
-   let st=catPageState();
+   renderIncomeCatPage();
+   let st=incomeCatPageState();
    let cols=st.years.map(y=>({cat:st.topic,year:y,label:y+" 年"}));
    return {title:st.topic+" 類別分類（"+st.years.join("、")+" 年）",ids:SHARE_IDS.cat,tables:shareTables(cols,cols)};
  }
@@ -2539,6 +2611,8 @@ function chartNearestHit(cvId,x,y){
 ["chMoM","chYoYM","chQoQ","chYoYQ","chMonthlyLine","chCumLine","chQuarterBar","cmpMoM","cmpYoYM","cmpQoQ","cmpYoYQ","cmpMonthlyLine","cmpCumLine","cmpQuarterBar","catMoM","catYoYM","catQoQ","catYoYQ","catMonthlyLine","catCumLine","catQuarterBar","bookMonthly","bookCum","bookQuarter","stValueChart"].forEach(id=>{
  let cv=$(id);if(!cv)return;
  let timer=null,scrubbing=false,panning=false,startX=0,startY=0,lastX=0,lastY=0,panStart0=0,panTotal=0,downAt=0,lastTapAt=0;
+ /* 市值走勢雙指捏合：pointers 追蹤兩指，pinch 記錄起始距離/視窗，pinchDone 後剩餘手指不觸發平移/scrub/雙擊 */
+ let pointers=new Map(),pinch=null,pinchDone=false;
  let update=(cx,cy)=>{
    let rect=cv.getBoundingClientRect();
    let h=chartNearestHit(id,cx-rect.left,cy-rect.top);
@@ -2554,33 +2628,80 @@ function chartNearestHit(cvId,x,y){
  };
  let end=e=>{
    if(timer){clearTimeout(timer);timer=null;}
+   if(e&&e.pointerId!=null)pointers.delete(e.pointerId);
+   if(pinch){
+     if(pointers.size<2){pinch=null;pinchDone=pointers.size>0;}
+     scrubbing=false;panning=false;return;
+   }
+   if(pinchDone){if(!pointers.size)pinchDone=false;scrubbing=false;panning=false;return;}
    /* 長按 scrub 放開保留 tooltip/參考線/點標記，點圖外才關閉 */
    let wasScrub=scrubbing;scrubbing=false;
    if(panning){panning=false;return;}
    if(id==="stValueChart"&&e&&e.type==="pointerup"&&!wasScrub&&Date.now()-downAt<300){
      let now=Date.now();
-     if(now-lastTapAt<350){lastTapAt=0;stockPan.follow=true;hideChartTip();renderStockHoldings();}
+     if(now-lastTapAt<350){lastTapAt=0;stockPanReset();hideChartTip();renderStockHoldings();}
      else lastTapAt=now;
    }
  };
  cv.addEventListener("contextmenu",e=>e.preventDefault());
  cv.addEventListener("pointerdown",e=>{
-   startX=lastX=e.clientX;startY=lastY=e.clientY;downAt=Date.now();panning=false;
    try{cv.setPointerCapture(e.pointerId);}catch(_){}
+   if(id==="stValueChart"&&e.pointerType!=="mouse"){
+     pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+     if(pointers.size===2){
+       /* 第二指落下：取消長按/平移，進入捏合，以兩指中心為錨點 */
+       if(timer){clearTimeout(timer);timer=null;}
+       scrubbing=false;panning=false;hideChartTip();
+       let pts=[...pointers.values()],rect=cv.getBoundingClientRect();
+       let cx=(pts[0].x+pts[1].x)/2,geom=chartGeom[id]||{padL:0,stepX:4,count:stockPan.size||90};
+       let size0=stockPan.size||geom.count||90,plotW=Math.max(1,(size0-1)*geom.stepX);
+       let frac=Math.max(0,Math.min(1,(cx-rect.left-geom.padL)/plotW));
+       pinch={dist0:Math.max(1,Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y)),
+         size0:size0,start0:stockPan.start||0,total:window.__stockSerTotal||0,
+         anchor:(stockPan.start||0)+frac*(size0-1),padL:geom.padL,plotW:plotW};
+       e.preventDefault();return;
+     }
+     if(pointers.size>2||pinchDone)return;
+   }
+   startX=lastX=e.clientX;startY=lastY=e.clientY;downAt=Date.now();panning=false;
    if(e.pointerType==="mouse"){scrubbing=true;update(e.clientX,e.clientY);return;}
    timer=setTimeout(()=>{timer=null;scrubbing=true;if(navigator.vibrate)navigator.vibrate(10);update(lastX,lastY);},350);
  });
  cv.addEventListener("pointermove",e=>{
+   if(id==="stValueChart"&&pointers.has(e.pointerId))pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+   if(pinch){
+     e.preventDefault();
+     if(pointers.size>=2){
+       let pts=[...pointers.values()],rect=cv.getBoundingClientRect();
+       let dist=Math.max(1,Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y));
+       let cx=(pts[0].x+pts[1].x)/2;
+       let frac=Math.max(0,Math.min(1,(cx-rect.left-pinch.padL)/pinch.plotW));
+       /* 兩指張開 dist 變大→可見點數變少（放大看細）；合攏→點數變多（縮小看全） */
+       if(stockZoomApply(pinch.size0*pinch.dist0/dist,pinch.anchor,frac,pinch.total)){
+         hideChartTip();renderStockHoldings();
+       }
+     }
+     return;
+   }
+   if(pinchDone)return;
    lastX=e.clientX;lastY=e.clientY;
    if(scrubbing){e.preventDefault();update(e.clientX,e.clientY);return;}
    let dx=e.clientX-startX,dy=e.clientY-startY;
+   if(timer&&Math.hypot(dx,dy)>12){
+     clearTimeout(timer);timer=null;
+     /* 水平主導才平移（市值走勢）；垂直主導交給頁面捲動（touch-action:pan-y） */
+     if(id==="stValueChart"&&Math.abs(dx)>Math.abs(dy)*1.2){
+       panning=true;panStart0=stockPan.start||0;
+       panTotal=(window.__stockSerTotal||0);
+     }
+   }
    if(panning){
      e.preventDefault();
      let geom=chartGeom[id],stepX=geom&&geom.stepX>0?geom.stepX:4;
      /* 向右拖看更早（start 變小）、向左拖看更新；邊界在 stockPanTo 夾住 */
      let target=panStart0-Math.round(dx/stepX);
-     if(id==="stValueChart"&&stockChartPeriod()==="auto"){
-       let size=STOCK_PAN_SIZE[stockPan.period]||90,maxStart=Math.max(0,panTotal-size);
+     if(id==="stValueChart"&&stockChartPeriod()==="auto"&&!stockPan.zoomed){
+       let size=stockPan.size||STOCK_PAN_SIZE[stockPan.period]||90,maxStart=Math.max(0,panTotal-size);
        /* 拖到最早邊界再往右拖→切粗一級看更長跨度；拖到最新邊界再往左拖→切細一級 */
        let dir=target<-8?1:(target>maxStart+8?-1:0);
        if(dir){let nt=stockAutoSwitch(dir);
@@ -2589,17 +2710,17 @@ function chartNearestHit(cvId,x,y){
      if(target!==stockPan.start){stockPanTo(target,panTotal);hideChartTip();renderStockHoldings();}
      return;
    }
-   if(timer&&Math.hypot(dx,dy)>12){
-     clearTimeout(timer);timer=null;
-     /* 水平主導才平移（市值走勢）；垂直主導交給頁面捲動（touch-action:pan-y） */
-     if(id==="stValueChart"&&Math.abs(dx)>Math.abs(dy)*1.2){
-       panning=true;panStart0=stockPan.start||0;
-       panTotal=(window.__stockSerTotal||0);
-       e.preventDefault();
-     }
-   }
  });
  ["pointerup","pointercancel"].forEach(ev=>cv.addEventListener(ev,end));
+ if(id==="stValueChart")cv.addEventListener("wheel",e=>{
+   e.preventDefault();hideChartTip();
+   let total=window.__stockSerTotal||0;if(!total)return;
+   let rect=cv.getBoundingClientRect(),geom=chartGeom[id]||{padL:0,stepX:4,count:stockPan.size||90};
+   let size0=stockPan.size||geom.count||90,plotW=Math.max(1,(size0-1)*geom.stepX);
+   let frac=Math.max(0,Math.min(1,(e.clientX-rect.left-geom.padL)/plotW));
+   let anchor=(stockPan.start||0)+frac*(size0-1);
+   if(stockZoomApply(size0*(e.deltaY<0?0.8:1.25),anchor,frac,total))renderStockHoldings();
+ },{passive:false});
 });
 document.addEventListener("pointerdown",e=>{if(!e.target.closest||!e.target.closest("canvas"))hideChartTip();});
 function renderRecords(){
@@ -3293,7 +3414,7 @@ function refreshAll(){updateEmptyCatHints();
    if(!$("tab-input").classList.contains("hidden")){renderStats();renderMonthSummary();}
    if(!$("tab-records").classList.contains("hidden"))renderRecords();
    if(!$("tab-data").classList.contains("hidden"))renderDataPage();
-   if(!$("tab-cat").classList.contains("hidden"))renderCatPage();
+   if(!$("tab-cat").classList.contains("hidden"))renderIncomeCatPage();
    if(!$("tab-compare").classList.contains("hidden"))renderCompare();
  }
  if(typeof currentModule!=="undefined"&&currentModule==="book")renderBookAll();
@@ -3315,7 +3436,7 @@ function showTab(t){settings.incomeTab=t;saveSettings();updateEmptyCatHints();
  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===t));
  ["input","cat","data","compare","records"].forEach(x=>$("tab-"+x).classList.toggle("hidden",x!==t));
  if(t==="input"&&inputMode==="grid")renderGrid();
- if(t==="cat")renderCatPage();
+ if(t==="cat")renderIncomeCatPage();
  if(t==="data"){renderTopicChips();renderDataPage();}
  if(t==="compare")renderCompare();
  if(t==="records"){renderRecords();renderCatManage();}
@@ -3385,7 +3506,7 @@ $("delFiltered").onclick=()=>{
  $("mCancel").onclick=hideModal;
 };
 window.addEventListener("resize",()=>{if(!$("tab-data").classList.contains("hidden"))renderCharts();
- if(!$("tab-cat").classList.contains("hidden"))renderCatPage();
+ if(!$("tab-cat").classList.contains("hidden"))renderIncomeCatPage();
  if(!$("tab-compare").classList.contains("hidden"))renderCompare();
  if(currentModule==="book"&&bookTab==="stats")renderBookStats();
  if(currentModule==="stock"&&stockTab==="hold")renderStockHoldings();});
@@ -4311,7 +4432,7 @@ function defaultBook(){
   cats:[...BOOK_DEFAULT_EXP.map(n=>normBookCat(n,"exp")),...BOOK_DEFAULT_INC.map(n=>normBookCat(n,"inc"))],
   accounts:BOOK_DEFAULT_ACC.map(normBookAcc),sites:BOOK_DEFAULT_SITES.map(normBookSite),records:[],deleted:{},catDeleted:{},accDeleted:{},siteDeleted:{}});
 }
-function defaultStock(){return {trades:[],prices:{},deleted:{}};}
+function defaultStock(){return {trades:[],prices:{},deleted:{},hist:{},histMonths:{}};}
 function normStockCode(c){return String(c||"").trim().toUpperCase().replace(/\s+/g,"");}
 function validStockCode(c){return /^[0-9A-Z]{2,10}$/.test(normStockCode(c));}
 /* 同名去重：兩台離線各新增同名帳戶/類別/網站（id 不同）合併後只留一個，
@@ -4547,6 +4668,13 @@ function normStock(s){
  if(Array.isArray(s.trades))d.trades=s.trades.filter(t=>t&&t.id!=null).map(t=>{let x=Object.assign({},t);x.code=normStockCode(x.code);delete x.fee;return x;});
  if(s.prices&&typeof s.prices==="object"){Object.keys(s.prices).forEach(k=>{let c=normStockCode(k);if(c)d.prices[c]=s.prices[k];});}
  if(s.deleted&&typeof s.deleted==="object")d.deleted=s.deleted;
+ /* 歷史日收盤價快取 hist[code]["YYYY-MM-DD"]=close；histMonths[code]["YYYYMM"]=抓取時間 */
+ if(s.hist&&typeof s.hist==="object")Object.keys(s.hist).forEach(k=>{let c=normStockCode(k),m=s.hist[k];
+   if(!c||!m||typeof m!=="object")return;d.hist[c]={};
+   Object.keys(m).forEach(dt=>{let v=+m[dt];if(/^\d{4}-\d{2}-\d{2}$/.test(dt)&&v>0)d.hist[c][dt]=v;});});
+ if(s.histMonths&&typeof s.histMonths==="object")Object.keys(s.histMonths).forEach(k=>{let c=normStockCode(k),m=s.histMonths[k];
+   if(!c||!m||typeof m!=="object")return;d.histMonths[c]={};
+   Object.keys(m).forEach(ym=>{if(/^\d{6}$/.test(ym))d.histMonths[c][ym]=+m[ym]||0;});});
  return d;
 }
 let bookData=normBook(loadJson("book_v1",null));
@@ -4714,6 +4842,11 @@ function mergeModules(base,local,remote,remoteVersion){
  [ls.prices,rs.prices].forEach(p=>{Object.keys(p||{}).forEach(k=>{
    if(!prices[k]||String(p[k].at||"")>=String(prices[k].at||""))prices[k]=p[k];
  });});
+ /* 歷史收盤價快取聯集：舊版不認得 hist 寫回洗掉時，由本機/基準補回，不被同步洗掉 */
+ let hist={},histMonths={};
+ [bs,ls,rs].forEach(x=>{Object.keys(x.hist||{}).forEach(c=>{hist[c]=Object.assign(hist[c]||{},x.hist[c]);});
+   Object.keys(x.histMonths||{}).forEach(c=>{histMonths[c]=histMonths[c]||{};
+     Object.keys(x.histMonths[c]).forEach(ym=>{histMonths[c][ym]=Math.max(histMonths[c][ym]||0,x.histMonths[c][ym]);});});});
  let bc=mergeModuleList(bb.cats,lb.cats,rb.cats,bb.catDeleted,lb.catDeleted,rb.catDeleted);
  let ba=mergeModuleList(bb.accounts,lb.accounts,rb.accounts,bb.accDeleted,lb.accDeleted,rb.accDeleted);
  let bsites=mergeModuleList(bb.sites,lb.sites,rb.sites,bb.siteDeleted,lb.siteDeleted,rb.siteDeleted);
@@ -4746,7 +4879,7 @@ function mergeModules(base,local,remote,remoteVersion){
   /* normBook 會依 alias 把合併後記錄的舊類別/舊帳戶名對到新名，並衍生 catsExp/catsInc */
   book:normBook({cats:bc.list,accounts:ba.list,sites:bsites.list,records:rec.list,deleted:rec.deleted,
         catDeleted:bc.deleted,accDeleted:ba.deleted,siteDeleted:bsites.deleted}),
-  stock:{trades:tr.list,prices:prices,deleted:tr.deleted}
+  stock:{trades:tr.list,prices:prices,deleted:tr.deleted,hist:hist,histMonths:histMonths}
  };
 }
 function applyModules(m){
@@ -6200,23 +6333,23 @@ function computeHoldings(){
 }
 
 /* 市值走勢序列：依期間彙總，日=每日、週=每週最後值、月=每月最後值。
-   持股依交易日累積，市值以目前已知現價估算（無歷史價格資料）。 */
+   每點市值＝當日持股×當日收盤價（非交易日用前一交易日收盤，今日用即時價）；
+   歷史收盤價來自 stockData.hist 快取（ensureStockHistory 自動抓），
+   某檔某日抓不到歷史價時才退回現價/成本估算，並以 est 標示。 */
+function histCloseOn(code,dateStr,sortedDates){
+ let m=(stockData.hist||{})[code];if(!m)return null;
+ let ds=sortedDates||Object.keys(m).sort();
+ let lo=0,hi=ds.length-1,ans=null;
+ while(lo<=hi){let mid=(lo+hi)>>1;if(ds[mid]<=dateStr){ans=ds[mid];lo=mid+1;}else hi=mid-1;}
+ return ans?m[ans]:null;
+}
 function stockValueSeries(period){
  let trades=stockData.trades.slice().sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:(a.createdAt||0)-(b.createdAt||0));
- if(!trades.length)return{labels:[],tips:[],val:[],cost:[],dates:[]};
- /* 各交易日收盤後快照 */
- let snaps=[];let save=stockData.trades;
- [...new Set(trades.map(t=>t.date))].forEach(d=>{
-   stockData.trades=trades.filter(t=>t.date<=d);
-   let hh=computeHoldings().filter(h=>h.shares>0);
-   snaps.push({date:d,val:hh.reduce((a,h)=>a+h.value,0),cost:hh.reduce((a,h)=>a+h.cost,0)});
- });
- stockData.trades=save;
+ if(!trades.length)return{labels:[],tips:[],val:[],cost:[],dates:[],est:false};
  let parseD=d=>{let a=String(d).split("-").map(Number);return new Date(a[0],a[1]-1,a[2]);};
  let fmtD=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
- let first=parseD(trades[0].date),today=parseD(todayStr());
+ let first=parseD(trades[0].date),today=parseD(todayStr()),todayS=todayStr();
  if(today<first)today=first;
- /* 期間桶：{end:桶結束日(<=today截斷),label,tip}，由首筆交易期間到目前期間 */
  let buckets=[];
  if(period==="month"){
    let cur=new Date(first.getFullYear(),first.getMonth(),1);
@@ -6238,7 +6371,6 @@ function stockValueSeries(period){
    }
  }else{
    let cur=new Date(first);
-   /* 日線最多回溯 731 天，避免點數過多 */
    let floor=new Date(today);floor.setDate(floor.getDate()-730);
    if(cur<floor)cur=floor;
    while(cur<=today){
@@ -6247,14 +6379,145 @@ function stockValueSeries(period){
      cur=new Date(cur);cur.setDate(cur.getDate()+1);
    }
  }
- let labels=[],tips=[],val=[],cost=[],dates=[],si=-1;
+ let histDates={};
+ [...new Set(trades.map(t=>normStockCode(t.code)))].forEach(c=>{
+   histDates[c]=Object.keys((stockData.hist||{})[c]||{}).sort();});
+ let labels=[],tips=[],val=[],cost=[],dates=[],est=false;
+ let hold={},ti=0;
  buckets.forEach(b=>{
-   while(si+1<snaps.length&&snaps[si+1].date<=b.end)si++;
-   if(si<0)return;
-   labels.push(b.label);tips.push(b.tip);val.push(snaps[si].val);cost.push(snaps[si].cost);dates.push(b.end);
+   while(ti<trades.length&&trades[ti].date<=b.end){
+     let t=trades[ti++],code=normStockCode(t.code);if(!code)continue;
+     if(!hold[code])hold[code]={shares:0,cost:0};
+     let h=hold[code],sh=tradeShares(t),price=+t.price||0;
+     if(t.side==="buy"){h.shares+=sh;h.cost+=sh*price;}
+     else{let avg=h.shares>0?h.cost/h.shares:0,sell=Math.min(sh,h.shares);
+       h.cost-=avg*sell;h.shares-=sh;
+       if(h.shares<=0){h.shares=Math.max(0,h.shares);if(h.shares===0)h.cost=0;}}
+   }
+   if(b.end<trades[0].date)return;
+   let v=0,c=0;
+   Object.keys(hold).forEach(code=>{
+     let h=hold[code];if(h.shares<=0)return;
+     c+=h.cost;
+     let p=null;
+     if(b.end>=todayS){let cur=stockData.prices[code];if(cur&&+cur.price>0)p=+cur.price;}
+     if(p==null)p=histCloseOn(code,b.end,histDates[code]);
+     if(p==null){let cur=stockData.prices[code];
+       p=cur&&+cur.price>0?+cur.price:(h.shares>0?h.cost/h.shares:0);est=true;}
+     v+=h.shares*p;
+   });
+   labels.push(b.label);tips.push(b.tip);val.push(v);cost.push(c);dates.push(b.end);
  });
  if(labels.length===1){labels.push("現在");tips.push(tips[0]);val.push(val[0]);cost.push(cost[0]);dates.push(dates[0]);}
- return{labels:labels,tips:tips,val:val,cost:cost,dates:dates};
+ return{labels:labels,tips:tips,val:val,cost:cost,dates:dates,est:est};
+}
+/* 歷史日收盤價：證交所 STOCK_DAY（上市）/櫃買 tradingStock（上櫃）月資料。
+   逐月逐檔循序抓、快取在 stockData.hist；過去月份抓過不再抓，本月 4 小時內不重抓。
+   只寫本機 localStorage（同即時價），不觸發同步；同步合併時聯集，舊版洗掉也會補回。 */
+let histFetching=false,histFailAt=0;
+function parseHistMonth(text,code,ym){
+ let out={};
+ try{
+   let j=JSON.parse(text);
+   if(!j||typeof j!=="object")return null;
+   let rows=j.data||(j.tables&&j.tables[0]&&j.tables[0].data)||j.aaData||null;
+   /* 可解析 JSON 但無資料列（上市前月份／興櫃／查無股號的 stat 訊息）回 {}：標記該月已查、跳過續抓；
+      只有非 JSON（被擋回 HTML）或無法解析才回 null，中止佇列並冷卻 */
+   if(!Array.isArray(rows))return {};
+   rows.forEach(r=>{
+     if(!Array.isArray(r)||r.length<7)return;
+     let m=String(r[0]).trim().replace(/[*＊]+$/,"").match(/^(\d{2,3})\/(\d{1,2})\/(\d{1,2})$/);
+     if(!m)return;
+     let y=+m[1]+1911,dt=y+"-"+String(+m[2]).padStart(2,"0")+"-"+String(+m[3]).padStart(2,"0");
+     if(dt.slice(0,4)+dt.slice(5,7)!==ym)return;
+     let close=parseFloat(String(r[6]).replace(/,/g,""));
+     if(close>0)out[dt]=close;
+   });
+ }catch(e){return null;}
+ return out;
+}
+function fetchHistMonth(code,ym){
+ let y=ym.slice(0,4),mo=ym.slice(4,6);
+ if(window.AndroidFS&&window.AndroidFS.fetchHistory){
+   return new Promise(resolve=>{
+     let done=false;
+     setTimeout(()=>{if(!done){done=true;resolve(null);}},25000);
+     fsCall("history",(ok,payload)=>{
+       if(done)return;done=true;
+       resolve(ok?parseHistMonth(payload,code,ym):null);
+     });
+     window.AndroidFS.fetchHistory(code,ym);
+   });
+ }
+ if(typeof fetch!=="function")return Promise.resolve(null);
+ let twse="https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date="+ym+"01&stockNo="+encodeURIComponent(code)+"&response=json";
+ /* 櫃買 tradingStock 需 POST 表單（code／date=YYYY/MM/01／response=json），GET 查不到上櫃歷史價 */
+ let tpex="https://www.tpex.org.tw/www/zh-tw/afterTrading/tradingStock";
+ return fetch(twse).then(r=>r.text()).then(t=>{
+   let rows=parseHistMonth(t,code,ym);
+   if(rows&&Object.keys(rows).length)return rows;
+   return fetch(tpex,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},
+     body:new URLSearchParams({code:code,date:y+"/"+mo+"/01",response:"json"})})
+     .then(r=>r.text()).then(t2=>{
+       let rows2=parseHistMonth(t2,code,ym);
+       if(rows2&&Object.keys(rows2).length)return rows2;
+       /* 任一邊被擋（null）就不標記無資料，中止冷卻；兩邊都查無資料才回 {} 跳過 */
+       if(rows===null||rows2===null)return null;
+       return {};
+     });
+ }).catch(()=>null);
+}
+function ensureStockHistory(){
+ if(histFetching||Date.now()-histFailAt<300000)return;
+ let trades=stockData.trades;if(!trades.length)return;
+ let now=new Date(),curYm=now.getFullYear()+String(now.getMonth()+1).padStart(2,"0");
+ let jobs=[];
+ [...new Set(trades.map(t=>normStockCode(t.code)))].filter(validStockCode).forEach(code=>{
+   let first=trades.filter(t=>normStockCode(t.code)===code).map(t=>t.date).sort()[0];
+   if(!first)return;
+   let y=+first.slice(0,4),mo=+first.slice(5,7),guard=0;
+   /* 往前多抓一個月：首筆交易日前最近收盤（假日買進時用） */
+   mo--;if(mo<1){mo=12;y--;}
+   while(guard++<240){
+     let ym=y+String(mo).padStart(2,"0");
+     if(ym>curYm)break;
+     let got=((stockData.histMonths||{})[code]||{})[ym];
+     if(!got||(ym===curYm&&Date.now()-got>4*3600000))jobs.push({code:code,ym:ym});
+     mo++;if(mo>12){mo=1;y++;}
+   }
+ });
+ if(!jobs.length)return;
+ /* 近月優先：圖表右側先變正確 */
+ jobs.sort((a,b)=>a.ym<b.ym?1:-1);
+ histFetching=true;
+ let i=0,changed=false;
+ let step=()=>{
+   if(i>=jobs.length){
+     histFetching=false;
+     if(changed){localStorage.setItem("stock_v1",JSON.stringify(stockData));
+       if(typeof currentModule!=="undefined"&&currentModule==="stock")renderStockHoldings();}
+     return;
+   }
+   let job=jobs[i++];
+   fetchHistMonth(job.code,job.ym).then(rows=>{
+     if(rows===null){histFailAt=Date.now();histFetching=false;
+       if(changed){localStorage.setItem("stock_v1",JSON.stringify(stockData));
+         if(typeof currentModule!=="undefined"&&currentModule==="stock")renderStockHoldings();}
+       return;}
+     stockData.hist=stockData.hist||{};stockData.histMonths=stockData.histMonths||{};
+     stockData.hist[job.code]=Object.assign(stockData.hist[job.code]||{},rows);
+     stockData.histMonths[job.code]=stockData.histMonths[job.code]||{};
+     stockData.histMonths[job.code][job.ym]=Date.now();
+     changed=true;
+     localStorage.setItem("stock_v1",JSON.stringify(stockData));
+     /* 逐步更新圖表：抓完一個有資料的月就重繪（histFetching 中，renderStockHoldings 內的 ensureStockHistory 直接返回、不遞迴） */
+     if(Object.keys(rows).length&&typeof currentModule!=="undefined"&&currentModule==="stock")renderStockHoldings();
+     /* 月與月之間間隔約 1 秒，避免證交所快速查詢被擋（回 HTML）；__histDelayMs 供測試覆寫 */
+     let delay=typeof window.__histDelayMs==="number"?window.__histDelayMs:1000;
+     if(i<jobs.length&&delay>0)setTimeout(step,delay);else step();
+   });
+ };
+ step();
 }
 function stockChartPeriod(){
  let p=settings.stockChartPeriod;
@@ -6294,7 +6557,8 @@ function renderStockHoldings(){
    stockData.prices[b.dataset.code]={price:v,name:old.name||"",at:new Date().toISOString(),manual:true};
    saveModules();renderStockAll();
  });
- /* 市值走勢：日/週/月/自動彙總，市值以目前已知現價估算 */
+ /* 市值走勢：日/週/月/自動彙總，市值＝當日持股×當日收盤（歷史價自動抓取快取） */
+ ensureStockHistory();
  let period=stockChartPeriod(),eff=stockEffPeriod();
  document.querySelectorAll("#stPeriodSeg button").forEach(b=>{
    b.classList.toggle("active",b.dataset.period===period);
@@ -6305,15 +6569,15 @@ function renderStockHoldings(){
  let win=stockPanWindow(eff,ser.labels.length);
  window.__stockWinStart=win.start;window.__stockWinEnd=win.end;
  /* 自動：滿視窗平移時依可見跨度判定粒度（不滿視窗不切，避免與邊界切換互相翻跳） */
- if(period==="auto"&&ser.dates&&ser.labels.length>win.size&&win.end>win.start){
+ if(period==="auto"&&!stockPan.zoomed&&ser.dates&&ser.labels.length>win.size&&win.end>win.start){
    let span=Math.round((Date.parse(ser.dates[win.end-1])-Date.parse(ser.dates[win.start]))/86400000);
    let want=stockAutoPeriod(span);
    if(want!==eff){stockAutoEff=want;renderStockHoldings();return;}
  }
- let ds=[{name:"市值（現價估算）",color:COLORS[0],values:ser.val.slice(win.start,win.end)},
+ let ds=[{name:ser.est?"市值（部分現價估算）":"市值（歷史收盤）",color:COLORS[0],values:ser.val.slice(win.start,win.end)},
          {name:"持股成本",color:COLORS[1],values:ser.cost.slice(win.start,win.end)}];
  $("stValueLegend").innerHTML=legendHtml(ds);
- $("stChartLatest").classList.toggle("hidden",stockPan.follow||ser.labels.length<=win.size);
+ $("stChartLatest").classList.toggle("hidden",!stockPan.zoomed&&(stockPan.follow||ser.labels.length<=win.size));
  if(stockTab==="hold")drawLine("stValueChart",ser.labels.length?ser.labels.slice(win.start,win.end):["—"],ds,{gridMode:"money",
    hitFn:(i,di,v)=>{
      let gi=win.start+i,arr=di?ser.cost:ser.val,prev=gi>0?arr[gi-1]:null;
@@ -6332,12 +6596,12 @@ function renderStockHoldings(){
 function renderStockTrades(){
  let rows=stockData.trades.slice().sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:(b.createdAt||0)-(a.createdAt||0));
  if(!rows.length){$("stTradesList").innerHTML='<div class="empty">尚無交易記錄</div>';return;}
- $("stTradesList").innerHTML=rows.map(t=>`<div class="record"><div class="row" style="align-items:center">
-   <div><b>${esc(t.code)} ${esc(t.name||"")}</b> <span class="badge">${t.side==="buy"?"買進":"賣出"}</span>
-   <div class="muted">${esc(t.date)} · ${num(tradeShares(t))} 股（${+t.lots||0} 張＋${+t.odd||0} 股）· 每股 ${(+t.price||0).toLocaleString("zh-TW")}</div></div>
-   <div class="amt">${money(tradeShares(t)*(+t.price||0))}</div>
-   <div class="actions"><button class="small stEdit" data-id="${esc(t.id)}">編輯</button><button class="small danger stDel" data-id="${esc(t.id)}">刪除</button></div>
-  </div></div>`).join("");
+ $("stTradesList").innerHTML=rows.map(t=>`<div class="record tradeCard">
+   <div class="tradeName">${esc(t.code)} ${esc(t.name||"")}</div>
+   <div class="tradeMeta"><span class="badge">${t.side==="buy"?"買進":"賣出"}</span><span class="muted">${esc(t.date)}</span><span class="muted">${num(tradeShares(t))} 股</span><span class="muted">每股 ${(+t.price||0).toLocaleString("zh-TW")}</span></div>
+   <div class="tradeBottom"><div class="amt">${money(tradeShares(t)*(+t.price||0))}</div>
+   <div class="actions"><button class="small stEdit" data-id="${esc(t.id)}">編輯</button><button class="small danger stDel" data-id="${esc(t.id)}">刪除</button></div></div>
+  </div>`).join("");
  document.querySelectorAll(".stDel").forEach(b=>b.onclick=()=>{
    if(!confirm("確定刪除這一筆交易？"))return;
    stockData.deleted[b.dataset.id]=Date.now();
@@ -6396,10 +6660,10 @@ function renderStockAll(){
 document.querySelectorAll("#stPeriodSeg button").forEach(b=>b.onclick=()=>{
  settings.stockChartPeriod=b.dataset.period;saveSettings();
  stockAutoEff=null;
- stockPan.period=null;stockPan.start=null;stockPan.follow=true;hideChartTip();
+ stockPan.period=null;stockPanReset();hideChartTip();
  renderStockHoldings();
 });
-$("stChartLatest").onclick=()=>{stockPan.follow=true;hideChartTip();renderStockHoldings();};
+$("stChartLatest").onclick=()=>{stockPanReset();hideChartTip();renderStockHoldings();};
 document.querySelectorAll("[data-stocktab]").forEach(b=>b.onclick=()=>{
  stockTab=b.dataset.stocktab;
  document.querySelectorAll("[data-stocktab]").forEach(x=>x.classList.toggle("active",x===b));
@@ -6664,7 +6928,7 @@ showChangelogIfUpdated();
     alert("iOS 更新方式：\n\n・PWA（加入主畫面）：連線後重新整理／重開 App，Service Worker 會取得新版。\n・Capacitor 原生版：透過 TestFlight 或 App Store 更新，需 Mac 簽名與 Apple 開發者帳號。");
   };
   var diag=$("updateDiag");
-  if(diag) diag.textContent="診斷：iOS PWA v2.18.29 · 資料存於本機 localStorage · 備份用檔案匯出／匯入";
+  if(diag) diag.textContent="診斷：iOS PWA v"+CURRENT_VERSION+" · 資料存於本機 localStorage · 備份用檔案匯出／匯入";
   var sub=$("appSub");
   if(sub && sub.textContent.indexOf("iOS")<0) sub.textContent=sub.textContent.replace("資料保存在這支手機","iOS 版 · 資料保存在這支 iPhone");
   // Safari 加入主畫面提示（已安裝/standalone 或已關閉則不顯示）

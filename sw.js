@@ -1,5 +1,5 @@
-/* 財庫管家 PWA Service Worker v2.18.29 */
-const CACHE = "caiku-guanjia-v2.18.29";
+/* 財庫管家 PWA Service Worker v2.18.37 */
+const CACHE = "caiku-guanjia-v2.18.38";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/maskable-512.png", "./icons/apple-touch-icon.png"];
 self.addEventListener("install", (e) => {
